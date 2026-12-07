@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const rootEl = document.documentElement;
   const topBar = document.getElementById("top-bar");
   const progressFill = document.getElementById("reading-progress");
   const heroSection = document.getElementById("simula");
@@ -6,6 +7,28 @@ document.addEventListener("DOMContentLoaded", () => {
   const heroNumeral = document.getElementById("hero-numeral");
   const essayBody = document.getElementById("essay-body");
   const readTimeEl = document.getElementById("read-time");
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const isSlowConnection = Boolean(
+    conn && (conn.saveData || (typeof conn.effectiveType === "string" && conn.effectiveType.includes("2g")))
+  );
+  const lowRam = typeof navigator.deviceMemory === "number" && navigator.deviceMemory > 0 && navigator.deviceMemory <= 4;
+  const lowCores =
+    typeof navigator.hardwareConcurrency === "number" &&
+    navigator.hardwareConcurrency > 0 &&
+    navigator.hardwareConcurrency <= 4;
+  const isLowPowerDevice =
+    prefersReducedMotion || isSlowConnection || (isCoarsePointer && (lowRam || lowCores));
+
+  if (isLowPowerDevice) {
+    rootEl.classList.add("low-power");
+  }
+
+  function supportsHeavyMotion() {
+    return !isLowPowerDevice && !isCoarsePointer && window.innerWidth > 860;
+  }
 
   // 1. Awtomatikong pagkwenta ng oras ng pagbasa batay sa haba ng sanaysay
   if (essayBody && readTimeEl) {
@@ -22,13 +45,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const slideTagEl = document.getElementById("hero-slide-tag");
   const slideCaptionEl = document.getElementById("hero-slide-caption");
 
-  const SLIDE_DURATION = 5000;
+  const SLIDE_DURATION = isLowPowerDevice ? 7000 : 5000;
   let activeIndex = 0;
   let slideTimeout = null;
   let remainingTime = SLIDE_DURATION;
   let timerStartedAt = 0;
   let isPaused = false;
-  let isTouchDraggingBag = false;
+  let isHeroVisible = true;
 
   if (heroFrame) {
     heroFrame.style.setProperty("--slide-duration", `${SLIDE_DURATION}ms`);
@@ -43,6 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function scheduleNextSlide(delay) {
     clearSlideTimer();
+    if (!isHeroVisible || isPaused) return;
     remainingTime = delay;
     timerStartedAt = performance.now();
     slideTimeout = setTimeout(() => {
@@ -90,11 +114,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     segments.forEach((seg, idx) => {
       seg.classList.remove("is-active", "is-done");
-      const fill = seg.querySelector(".carousel-seg-fill");
-      if (fill) {
-        fill.style.animation = "none";
-        void fill.offsetWidth;
-        fill.style.animation = "";
+      if (!isLowPowerDevice && !prefersReducedMotion) {
+        const fill = seg.querySelector(".carousel-seg-fill");
+        if (fill) {
+          fill.style.animation = "none";
+          void fill.offsetWidth;
+          fill.style.animation = "";
+        }
       }
 
       if (idx < activeIndex) {
@@ -104,10 +130,9 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    if (!isPaused) {
+    remainingTime = SLIDE_DURATION;
+    if (!isPaused && isHeroVisible) {
       scheduleNextSlide(SLIDE_DURATION);
-    } else {
-      remainingTime = SLIDE_DURATION;
     }
   }
 
@@ -136,7 +161,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     const controlsEl = document.querySelector(".carousel-controls");
-    if (controlsEl) {
+    if (controlsEl && !isCoarsePointer) {
       controlsEl.addEventListener("mouseenter", pauseCarousel);
       controlsEl.addEventListener("mouseleave", resumeCarousel);
     }
@@ -157,7 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
         (e) => {
           const diff = e.changedTouches[0].screenX - touchStartX;
           resumeCarousel();
-          if (!isTouchDraggingBag && Math.abs(diff) > 45) {
+          if (Math.abs(diff) > 45) {
             goToSlide(diff < 0 ? activeIndex + 1 : activeIndex - 1);
           }
         },
@@ -166,28 +191,22 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 2B. Optimized Multi-Bag Physics (3 Varying Sizes, Gravity, Momentum & Mobile Long-Press)
+  // 2B. Multi-Bag Physics (Desktop non-low-power only for smooth mobile performance)
   const bagStage = document.getElementById("hero-bag-stage");
   const bagEls = bagStage ? Array.from(bagStage.querySelectorAll(".hero-garbage-bag")) : [];
 
-  if (heroSection && bagStage && bagEls.length > 0) {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const GRAVITY = 1580; // px/s² downward gravitational acceleration
+  if (heroSection && bagStage && bagEls.length > 0 && supportsHeavyMotion()) {
+    const GRAVITY = 1580;
     const FLOOR_RESTITUTION = 0.25;
     const FLOOR_FRICTION = 0.84;
 
-    // Distinct weight, spring response, and initial placement per bag
     const BAG_PRESETS = [
-      { initialRatioX: 0.56, springK: 22, damping: 6.8, spreadX: -36, spreadY: 6 },  // Large (heavier)
-      { initialRatioX: 0.70, springK: 27, damping: 7.4, spreadX: 34, spreadY: -10 }, // Medium
-      { initialRatioX: 0.45, springK: 33, damping: 8.1, spreadX: 4, spreadY: -26 }   // Small (lighter)
+      { initialRatioX: 0.56, springK: 22, damping: 6.8, spreadX: -36, spreadY: 6 },
+      { initialRatioX: 0.70, springK: 27, damping: 7.4, spreadX: 34, spreadY: -10 },
+      { initialRatioX: 0.45, springK: 33, damping: 8.1, spreadX: 4, spreadY: -26 }
     ];
 
-    const stageBounds = {
-      width: 0,
-      height: 0
-    };
+    const stageBounds = { width: 0, height: 0 };
 
     const bags = bagEls.map((el, idx) => {
       const preset = BAG_PRESETS[idx % BAG_PRESETS.length];
@@ -214,10 +233,8 @@ document.addEventListener("DOMContentLoaded", () => {
     let pointerClientX = 0;
     let pointerClientY = 0;
     let isAttracted = false;
-    let isHeroVisible = true;
     let rafId = null;
     let lastTime = 0;
-    let longPressTimer = null;
 
     function renderBag(bag, isMoving) {
       const scaleX = (1 + bag.squish).toFixed(4);
@@ -275,7 +292,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function wakeBagPhysics() {
-      if (prefersReducedMotion || !isHeroVisible) return;
+      if (!supportsHeavyMotion() || !isHeroVisible) return;
       if (!bags[0].initialized) measureStage();
       if (rafId === null) {
         lastTime = performance.now();
@@ -293,15 +310,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    function setPointerPosition(clientX, clientY) {
-      pointerClientX = clientX;
-      pointerClientY = clientY;
-      if (!bags[0].initialized) measureStage();
-      updateBagTargets();
-    }
-
     function stepBagPhysics(now) {
-      if (!isHeroVisible) {
+      if (!isHeroVisible || !supportsHeavyMotion()) {
         rafId = null;
         for (const bag of bags) renderBag(bag, false);
         return;
@@ -325,14 +335,13 @@ document.addEventListener("DOMContentLoaded", () => {
           ay += -bag.vy * 1.4;
         }
 
-        // Gentle horizontal separation so the 3 bags don't completely overlap
         for (let j = 0; j < bags.length; j++) {
           if (i === j) continue;
           const other = bags[j];
           const centerA = bag.x + bag.w * 0.5;
           const centerB = other.x + other.w * 0.5;
           const dx = centerA - centerB;
-          const dy = (bag.y - bag.h * 0.5) - (other.y - other.h * 0.5);
+          const dy = bag.y - bag.h * 0.5 - (other.y - other.h * 0.5);
           const minSep = (bag.w + other.w) * 0.34;
           const distSq = dx * dx + dy * dy;
 
@@ -408,10 +417,12 @@ document.addEventListener("DOMContentLoaded", () => {
       rafId = requestAnimationFrame(stepBagPhysics);
     }
 
-    // Desktop cursor tracking inside the hero
     heroSection.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse" || prefersReducedMotion) return;
-      setPointerPosition(e.clientX, e.clientY);
+      if (e.pointerType !== "mouse" || !supportsHeavyMotion()) return;
+      pointerClientX = e.clientX;
+      pointerClientY = e.clientY;
+      if (!bags[0].initialized) measureStage();
+      updateBagTargets();
       isAttracted = true;
       wakeBagPhysics();
     });
@@ -422,108 +433,24 @@ document.addEventListener("DOMContentLoaded", () => {
       wakeBagPhysics();
     });
 
-    // Mobile long-press in the bottom hero area + finger drag
-    function clearLongPress() {
-      if (longPressTimer) {
-        clearTimeout(longPressTimer);
-        longPressTimer = null;
-      }
-    }
-
-    heroSection.addEventListener(
-      "touchstart",
-      (e) => {
-        if (prefersReducedMotion || e.touches.length !== 1) return;
-        if (e.target.closest("a, button")) return;
-
-        const touch = e.touches[0];
-        const heroRect = heroSection.getBoundingClientRect();
-        const touchRatioY = (touch.clientY - heroRect.top) / heroRect.height;
-
-        if (touchRatioY < 0.55) return;
-
-        const startX = touch.clientX;
-        const startY = touch.clientY;
-        isTouchDraggingBag = false;
-
-        clearLongPress();
-        longPressTimer = setTimeout(() => {
-          isTouchDraggingBag = true;
-          isAttracted = true;
-          for (const bag of bags) bag.el.classList.add("is-grabbed");
-          heroSection.classList.add("is-bag-dragging");
-          setPointerPosition(startX, startY);
-          wakeBagPhysics();
-          if (navigator.vibrate) navigator.vibrate(18);
-        }, 280);
-      },
-      { passive: true }
-    );
-
-    heroSection.addEventListener(
-      "touchmove",
-      (e) => {
-        if (!e.touches.length) return;
-        if (!isTouchDraggingBag) {
-          clearLongPress();
-          return;
-        }
-        e.preventDefault();
-        const touch = e.touches[0];
-        setPointerPosition(touch.clientX, touch.clientY);
-        wakeBagPhysics();
-      },
-      { passive: false }
-    );
-
-    function endTouchBagDrag() {
-      clearLongPress();
-      if (isTouchDraggingBag) {
-        isAttracted = false;
-        for (const bag of bags) bag.el.classList.remove("is-grabbed");
-        heroSection.classList.remove("is-bag-dragging");
-        wakeBagPhysics();
-        setTimeout(() => {
-          isTouchDraggingBag = false;
-        }, 40);
-      }
-    }
-
-    heroSection.addEventListener("touchend", endTouchBagDrag, { passive: true });
-    heroSection.addEventListener("touchcancel", endTouchBagDrag, { passive: true });
-
-    // Pause physics completely when hero section scrolls off-screen
-    if ("IntersectionObserver" in window) {
-      const heroVisibilityObserver = new IntersectionObserver(
-        (entries) => {
-          const entry = entries[0];
-          isHeroVisible = entry.isIntersecting;
-          if (!isHeroVisible) {
-            isAttracted = false;
-            stopBagPhysics();
-          } else {
-            const anyAirborne = bags.some(
-              (b) => b.y < 0 || Math.abs(b.vx) > 0.15 || Math.abs(b.vy) > 0.15
-            );
-            if (anyAirborne) wakeBagPhysics();
-          }
-        },
-        { threshold: 0.02 }
-      );
-      heroVisibilityObserver.observe(heroSection);
-    }
-
-    if ("ResizeObserver" in window) {
-      const stageResizeObserver = new ResizeObserver(measureStage);
-      stageResizeObserver.observe(bagStage);
-    } else {
-      window.addEventListener("resize", measureStage, { passive: true });
-    }
-
-    for (const bag of bags) {
-      bag.el.addEventListener("load", measureStage, { once: true });
-    }
+    window.addEventListener("resize", measureStage, { passive: true });
     measureStage();
+  }
+
+  // Pause offscreen hero carousel & timers when scrolled out of view
+  if (heroSection && "IntersectionObserver" in window) {
+    const heroObserver = new IntersectionObserver(
+      (entries) => {
+        isHeroVisible = entries[0].isIntersecting;
+        if (!isHeroVisible) {
+          clearSlideTimer();
+        } else if (!isPaused && slides.length > 0) {
+          scheduleNextSlide(remainingTime);
+        }
+      },
+      { threshold: 0.05 }
+    );
+    heroObserver.observe(heroSection);
   }
 
   // 3. Mobile & Tablet Right-Edge Dock + Crisp Right Slide-Out Drawers
@@ -602,7 +529,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 4. Subtle Editorial Parallax + Header Contrast + Synced Section Indicators
+  // 4. Subtle Parallax + Header Contrast + Synced Section Indicators
   const navLinks = Array.from(document.querySelectorAll(".bar-links a[data-nav]"));
   const trackedNavSections = ["simula", "sanaysay", "sanggunian", "panawagan"]
     .map((id) => document.getElementById(id))
@@ -624,24 +551,22 @@ document.addEventListener("DOMContentLoaded", () => {
       topBar.classList.toggle("scrolled", pastHero);
     }
 
-    if (heroSection && scrollY <= heroHeight * 1.1 && window.innerWidth > 860) {
-      if (heroNumeral) {
-        heroNumeral.style.transform = `translate3d(0, ${scrollY * 0.14}px, 0)`;
+    if (heroNumeral) {
+      if (supportsHeavyMotion() && heroSection && scrollY <= heroHeight * 1.1) {
+        heroNumeral.style.transform = `translate3d(0, ${(scrollY * 0.14).toFixed(1)}px, 0)`;
+      } else {
+        heroNumeral.style.transform = "";
       }
-    } else if (heroNumeral) {
-      heroNumeral.style.transform = "";
     }
 
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     if (progressFill && docHeight > 0) {
-      const pct = Math.min(100, Math.max(0, (scrollY / docHeight) * 100));
-      progressFill.style.width = `${pct}%`;
+      const ratio = Math.min(1, Math.max(0, scrollY / docHeight));
+      progressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
 
-    const nearBottom =
-      window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40;
+    const nearBottom = window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40;
 
-    // Top Navigation sync (only on pages with [data-nav] sections)
     if (trackedNavSections.length > 0) {
       const navTriggerLine = Math.min(220, window.innerHeight * 0.28);
       let currentNavId = trackedNavSections[0].id;
@@ -660,7 +585,6 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    // Nilalaman (Table of Contents) sync against upper reading line
     if (trackedTocSections.length > 0) {
       const tocReadingLine = Math.min(175, window.innerHeight * 0.22);
       let currentTocId = trackedTocSections[0].id;
@@ -707,20 +631,24 @@ document.addEventListener("DOMContentLoaded", () => {
   updateOnScroll();
 
   // 5. Dahan-dahang paglitaw ng mga talata habang binabasa
-  const revealEls = document.querySelectorAll(".reveal");
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.1 }
-  );
+  const revealEls = Array.from(document.querySelectorAll(".reveal"));
+  if (isLowPowerDevice || !("IntersectionObserver" in window)) {
+    revealEls.forEach((el) => el.classList.add("visible"));
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -24px 0px", threshold: 0.05 }
+    );
 
-  revealEls.forEach((el) => observer.observe(el));
+    revealEls.forEach((el) => observer.observe(el));
+  }
 
   // 6. Click-to-Play Lightweight Documentary Video Embed
   const videoFacade = document.getElementById("iwitness-player");

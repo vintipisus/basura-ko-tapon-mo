@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuntiLaya — Basura Ko, Tapon Mo (SDG 15)</title>
+  <meta name="description" content="Isang panawagan para sa pananagutan sa ating kapaligiran, pagpapatupad ng RA 9003, at pagtatanggol sa lupang ninuno ng mga katutubong Aeta sa Sitio Tibag, Subic, Zambales.">
+
+  <!-- Custom Logo Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="apple-touch-icon" href="assets/images/logo.png">
+
+  <!-- Open Graph / Social Preview Meta Tags -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vintipisus.github.io/basura-ko-tapon-mo/">
+  <meta property="og:title" content="LuntiLaya — Basura Ko, Tapon Mo (SDG 15)">
+  <meta property="og:description" content="Hindi tambakan ang lupang ninuno. Basahin ang sanaysay tungkol sa kalagayan ng mga katutubong Aeta sa Sitio Tibag, Subic, Zambales.">
+  <meta property="og:image" content="https://vintipisus.github.io/basura-ko-tapon-mo/assets/images/hero-bg.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Manipis na progress bar sa pinakataas habang nagbabasa -->
+  <div class="progress-track" aria-hidden="true">
+    <div id="reading-progress" class="progress-fill"></div>
+  </div>
+
+  <!-- Navigation bar -->
+  <header class="top-bar" id="top-bar">
+    <div class="container bar-inner">
+      <a href="#simula" class="site-brand" aria-label="Bumalik sa simula: LuntiLaya">
+        <img
+          src="assets/images/logo.png"
+          alt="Logo ng LuntiLaya"
+          class="brand-logo"
+          width="36"
+          height="36"
+        >
+        <span class="brand-text">
+          <span class="brand-title">LuntiLaya</span>
+          <span class="brand-sub">Adbokasiya para sa SDG 15</span>
+        </span>
+      </a>
+
+      <nav class="bar-links" aria-label="Pangunahing nabigasyon">
+        <a href="#simula" data-nav="simula">Panimula</a>
+        <a href="#sanaysay" data-nav="sanaysay">Ang Sanaysay</a>
+        <a href="#sanggunian" data-nav="sanggunian">Mga Sanggunian</a>
+        <a href="about.html">Tungkol sa Amin</a>
+        <a href="#panawagan" data-nav="panawagan" class="nav-cta">Makiisa</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- UNANG BAHAGI: Full-Bleed Background Photo Carousel + Editorial Overlay -->
+  <section id="simula" class="editorial-hero" aria-roledescription="carousel" aria-label="Mga larawan at panimula ng adbokasiya">
+    <div class="hero-bg-stage" id="hero-carousel">
+      <div class="hero-bg-slide is-active" data-index="0" data-tag="01 / SITIO TIBAG" data-caption="Tambakan ng basura na unti-unting sumasakop sa kagubatan ng Subic, Zambales.">
+        <img
+          src="assets/images/hero-bg.jpg"
+          alt="Tambakan ng basura sa gitna ng kagubatan sa Zambales"
+          fetchpriority="high"
+          decoding="async"
+          onerror="this.style.display='none'"
+        >
+      </div>
+
+      <div class="hero-bg-slide" data-index="1" data-tag="02 / LUPANG NINUNO" data-caption="Luntiang kagubatan na tahanan at kabuhayan ng mga katutubong Aeta.">
+        <img
+          src="assets/images/hero-2.jpg"
+          alt="Kagubatan at kalikasan sa Zambales"
+          decoding="async"
+          onerror="this.style.display='none'"
+        >
+      </div>
+
+      <div class="hero-bg-slide" data-index="2" data-tag="03 / SDG 15" data-caption="Panawagan para sa rehabilitasyon, pananagutan, at proteksyon sa kalupaan.">
+        <img
+          src="assets/images/hero-3.jpg"
+          alt="Pangangalaga sa kapaligiran at pamayanan"
+          decoding="async"
+          onerror="this.style.display='none'"
+        >
+      </div>
+    </div>
+
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-bg-numeral" id="hero-numeral" aria-hidden="true">15</div>
+
+    <!-- Interactive Garbage Bags Stage (3 varying sizes) -->
+    <div class="hero-bag-stage" id="hero-bag-stage" aria-hidden="true">
+      <img
+        src="assets/images/garbage-bag.png"
+        alt=""
+        class="hero-garbage-bag hero-garbage-bag--lg"
+        data-bag-index="0"
+        decoding="async"
+        draggable="false"
+        onerror="this.style.display='none'"
+      >
+      <img
+        src="assets/images/garbage-bag.png"
+        alt=""
+        class="hero-garbage-bag hero-garbage-bag--md"
+        data-bag-index="1"
+        decoding="async"
+        draggable="false"
+        onerror="this.style.display='none'"
+      >
+      <img
+        src="assets/images/garbage-bag.png"
+        alt=""
+        class="hero-garbage-bag hero-garbage-bag--sm"
+        data-bag-index="2"
+        decoding="async"
+        draggable="false"
+        onerror="this.style.display='none'"
+      >
+    </div>
+
+    <div class="container hero-overlay-inner" id="hero-frame">
+      <div class="hero-copy" id="hero-content">
+        <div class="hero-kicker">
+          <span class="kicker-dot"></span>
+          <span>ADBOKASIYANG PANGKALIKASAN &bull; SITIO TIBAG, ZAMBALES</span>
+        </div>
+
+        <h1 class="hero-headline">
+          Hindi Tambakan ang <em>Lupang Ninuno.</em>
+        </h1>
+
+        <p class="hero-lead">
+          Sa gitna ng kagubatan ng Subic, Zambales, unti-unting nilalamon ng bundok ng basura ang tahanan at kabuhayan ng mga katutubong Aeta. Isang panawagan para sa pananagutan, pagpapatupad ng mga batas pangkalikasan, at pagkamit sa layunin ng SDG 15.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#sanaysay" class="scroll-cue">
+            <span>Basahin ang Sanaysay</span>
+            <span aria-hidden="true">&darr;</span>
+          </a>
+          <a href="#sanggunian" class="hero-secondary-link">Mga Sanggunian</a>
+        </div>
+      </div>
+
+      <div class="hero-bottom-bar">
+        <div class="hero-slide-meta" aria-live="polite">
+          <span class="slide-tag" id="hero-slide-tag">01 / SITIO TIBAG</span>
+          <p class="slide-caption-text" id="hero-slide-caption">Tambakan ng basura na unti-unting sumasakop sa kagubatan ng Subic, Zambales.</p>
+        </div>
+
+        <div class="carousel-controls">
+          <button type="button" class="carousel-btn" id="carousel-prev" aria-label="Nakaraang larawan">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <div class="carousel-progress-group" id="carousel-dots" role="tablist" aria-label="Piliin ang larawan">
+            <button type="button" class="carousel-seg is-active" data-slide="0" aria-label="Larawan 1">
+              <span class="carousel-seg-fill"></span>
+            </button>
+            <button type="button" class="carousel-seg" data-slide="1" aria-label="Larawan 2">
+              <span class="carousel-seg-fill"></span>
+            </button>
+            <button type="button" class="carousel-seg" data-slide="2" aria-label="Larawan 3">
+              <span class="carousel-seg-fill"></span>
+            </button>
+          </div>
+
+          <button type="button" class="carousel-btn" id="carousel-next" aria-label="Susunod na larawan">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compact Right-Edge Dock (Mobile & Tablet) -->
+  <div class="rail-edge-dock" id="rail-edge-dock" aria-label="Mabilisang panel">
+    <button type="button" class="rail-edge-tab" data-rail-target="rail-left" aria-expanded="false" aria-controls="rail-left">
+      <span class="edge-dot" aria-hidden="true"></span>
+      <span>Punto</span>
+    </button>
+    <button type="button" class="rail-edge-tab" data-rail-target="rail-right" aria-expanded="false" aria-controls="rail-right">
+      <span class="edge-dot" aria-hidden="true"></span>
+      <span>Nilalaman</span>
+    </button>
+  </div>
+
+  <!-- Dim Overlay para sa Mobile Drawers -->
+  <div class="rail-backdrop" id="rail-backdrop" hidden></div>
+
+  <!-- IKALAWANG BAHAGI: 3-Column Layout (Desktop) / Right-Side Drawers (Mobile & Tablet) -->
+  <main id="sanaysay" class="essay-wrapper">
+    <div class="container essay-layout">
+      <!-- KALIWANG RAIL (Desktop) / Right Drawer 1 (Mobile) -->
+      <aside class="side-rail side-rail-left" id="rail-left" aria-label="Mga mahahalagang punto ng artikulo">
+        <details class="side-drawer" open>
+          <summary class="side-toggle">
+            <span class="side-title-group">
+              <span class="side-dot" aria-hidden="true"></span>
+              <span>Mga Mahahalagang Punto</span>
+            </span>
+            <svg class="side-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+            <span class="rail-mobile-close" role="button" tabindex="0" aria-label="Isara ang panel">&times;</span>
+          </summary>
+
+          <div class="side-body">
+            <div class="summary-item">
+              <span class="summary-value">Sitio Tibag</span>
+              <span class="summary-label">Subic, Zambales &mdash; bahagi ng lupang ninuno ng mga katutubong Aeta</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-value">2019</span>
+              <span class="summary-label">Simula ng operasyon ng dating “pansamantalang” tambakan sa kagubatan</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-value">RA 9003</span>
+              <span class="summary-label">Ecological Solid Waste Management Act na nagbabawal sa mga open dumpsite</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-value">I-Witness</span>
+              <span class="summary-label">Dokumentaryong <em>“Ibinasurang Paraiso”</em> na nagpakita sa epekto nito sa komunidad</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-value">SDG 15</span>
+              <span class="summary-label">Proteksyon sa kalupaan, rehabilitasyon, at pananagutan ng mga institusyon</span>
+            </div>
+          </div>
+        </details>
+      </aside>
+
+      <!-- GITNANG BAHAGI: Ang Mismong Sanaysay -->
+      <article class="essay-container">
+        <header class="essay-header reveal" id="panimula">
+          <div class="meta-row">
+            <span>DISYEMBRE 2026</span>
+            <span>&bull;</span>
+            <span>ADBOKASIYA AT KALIKASAN</span>
+            <span>&bull;</span>
+            <span id="read-time">4 MINUTONG PAGBASA</span>
+          </div>
+
+          <h2 class="essay-title">
+            Basura Ko, Tapon Mo
+          </h2>
+
+          <p class="essay-authors">
+            Isinulat nina <strong>Vincent Paul Abogadie, Aldrin Coronejo, Edwin Jarol, Emmanuelle Oquias, Abbie Abenoja, Allyza Cabulao, Khrizel Galletes, at Qwncy Perez</strong>
+          </p>
+        </header>
+
+        <figure class="essay-figure reveal">
+          <div class="photo-slot" data-placeholder="assets/images/larawan-1.jpg">
+            <img
+              src="assets/images/larawan-1.jpg"
+              alt="Editoryal Cartoon ni John Montecillo tungkol sa basura at kapaligiran"
+              loading="lazy"
+              decoding="async"
+              onload="this.parentElement.classList.add('has-image')"
+              onerror="this.style.display='none'"
+            >
+          </div>
+          <figcaption>
+            Editoryal Cartoon ni John Montecillo &mdash;
+            <a href="https://www.sunstar.com.ph/cebu/editorial-replace-single-use-of-plastic-mentality" target="_blank" rel="noopener noreferrer">SunStar Cebu</a>
+          </figcaption>
+        </figure>
+
+        <div class="essay-body" id="essay-body">
+          <p class="reveal">
+            Umaalingasaw ang amoy ng kawalan ng respeto ng tao sa kalikasan. Hindi lamang ito sumasalamin sa mga basurang nagkalat sa ating lansangan, kundi maging sa mga lugar na unti-unti nang nababalot ng basurang animo'y nasa tamang kinalalagyan. Makikita natin dito ang pagkawala ng pagpapahalaga ng tao sa kapaligiran at sa ibang naninirahan dito.
+          </p>
+
+          <p class="reveal">
+            Sa Sitio Tibag, Subic, Zambales, isang suliraning tulad nito ang naging dahilan ng pagkasira ng kapaligiran at pag-aalala sa kalagayan ng mga katutubong Aeta na naninirahan malapit sa naturang lugar. Ang dapat sana'y pansamantalang tapunan umano ng basura ay nagpatuloy lamang sa operasyon hanggang sa naging bundok na kung maituturing ang nagkalat na mga basura.
+          </p>
+
+          <p class="reveal">
+            Ayon sa ulat ng <a href="https://www.gmanetwork.com/news/lifestyle/content/994704/in-zambales-a-community-of-aetas-decries-a-dumpsite-built-in-the-middle-of-a-forest/story/" class="inline-ref" target="_blank" rel="noopener noreferrer">GMA News</a> noong Hulyo 14, 2026, nagsimula ang pagtatayo ng tambakan noong 2019. Sa paglaon ng panahon, ang dating paraisong sagana sa luntiang puno at nagbibigay ng sariwang hangin ay napalitan ng panibagong bundok-bundok ng mga basura.
+          </p>
+
+          <h3 class="reveal" id="lupang-ninuno">Lupang Ninuno, Hindi Tambakan</h3>
+
+          <p class="reveal">
+            Ngunit higit pa sa tambak ng basura ang tunay na suliraning dapat pagtuunan ng pansin. Ang lugar na ito ay hindi isang bakanteng lote na maaaring basta-basta na lamang gamitin para paglagyan ng mga bagay na wala nang pakinabang sa atin. Sa katunayan, ang lugar na ito ay bahagi ng lupang ninuno pa ng mga Aeta—isang lugar na may mahalagang papel sa kanilang pamumuhay, kabuhayan, at ugnayan sa kalikasan. Sa dokumentaryong <a href="https://youtu.be/mFslA0GxNEQ?si=fbV9n_2Lu1XinMmp" class="inline-ref" target="_blank" rel="noopener noreferrer">“Ibinasurang Paraiso” ng I-Witness</a>, ipinakita kung paano naapektuhan ang buhay ng mga naninirahan dito.
+          </p>
+
+          <div class="photo-grid reveal">
+            <figure class="essay-figure">
+              <div class="photo-slot" data-placeholder="Larawan 2: assets/images/larawan-2.jpg">
+                <img
+                  src="assets/images/larawan-2.jpg"
+                  alt="Kuha sa dokumentaryo ni Kara David na may tambak ng basura sa likuran"
+                  loading="lazy"
+                  decoding="async"
+                  onload="this.parentElement.classList.add('has-image')"
+                  onerror="this.style.display='none'"
+                >
+              </div>
+              <figcaption>Kuha sa dokumentaryo ni Kara David na kung saan makikita ang tambak ng basura sa likuran.</figcaption>
+            </figure>
+
+            <figure class="essay-figure">
+              <div class="photo-slot" data-placeholder="Larawan 3: assets/images/larawan-3.jpg">
+                <img
+                  src="assets/images/larawan-3.jpg"
+                  alt="Drone shot ng lupang ninuno ng mga Aeta sa Sitio Tibag, Zambales"
+                  loading="lazy"
+                  decoding="async"
+                  onload="this.parentElement.classList.add('has-image')"
+                  onerror="this.style.display='none'"
+                >
+              </div>
+              <figcaption>Drone shot ng naturang "ancestral land" ng mga Aeta sa Sitio Tibag, Zambales.</figcaption>
+            </figure>
+          </div>
+
+          <div class="video-card reveal">
+            <div class="video-facade" id="iwitness-player" data-video-id="mFslA0GxNEQ" role="button" tabindex="0" aria-label="Panoorin ang I-Witness dokumentaryo: Ibinasurang Paraiso">
+              <img
+                src="https://i.ytimg.com/vi/mFslA0GxNEQ/hqdefault.jpg"
+                alt="Thumbnail ng I-Witness dokumentaryo na Ibinasurang Paraiso"
+                loading="lazy"
+                decoding="async"
+                onerror="this.style.display='none'"
+              >
+              <div class="video-overlay">
+                <span class="video-play-btn" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                  </svg>
+                </span>
+                <span class="video-badge">DOKUMENTARYO &bull; GMA PUBLIC AFFAIRS</span>
+                <strong class="video-title">I-Witness: “Ibinasurang Paraiso”</strong>
+                <span class="video-hint">Pindutin upang panoorin dito</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="reveal">
+            Hindi ba't nakapagtataka na ang isang lugar na dapat nating pangalagaan ay siya pang ginagawa nating tapunan? Sa kabila ng pagkakaroon ng mga batas na naglalayong protektahan ang ating kapaligiran, maging ang mga ancestral lands na mayroon ang ating mga katutubo, ay tahasan pa rin natin itong naoobserbahan. Isa na rito ang <a href="https://www.officialgazette.gov.ph/2001/01/26/republic-act-no-9003-s-2001/" class="inline-ref" target="_blank" rel="noopener noreferrer">Republic Act No. 9003</a> o ang <em>Ecological Solid Waste Management Act of 2000</em>, na nagtatakda ng mga patakaran para sa wastong pamamahala ng solid waste at nagbabawal sa mga open dumpsite. Gayunpaman, ipinapakita ng nangyari sa Sitio Tibag na hindi sapat ang pagkakaroon lamang ng batas kung hindi naman ito naipatutupad nang maayos.
+          </p>
+
+          <h3 class="reveal" id="pagkilos">Sama-samang Pagkilos at Pananagutan</h3>
+
+          <p class="reveal">
+            Hindi sapat na manatili na lamang sa mga salita ang ating pagkilala sa kahalagahan ng kalikasan. Nararapat lamang na magsimula ang pagbabago sa mahigpit at tuloy-tuloy na pagpapatupad ng mga batas pangkalikasan, gayundin sa pananagutan ng mga institusyong may tungkuling pangalagaan ang ating likas na yaman—alinsunod sa layunin ng <a href="https://sdgs.un.org/goals/goal15" class="inline-ref" target="_blank" rel="noopener noreferrer">United Nations SDG 15 (Life on Land)</a>. Hindi rin dapat matapos sa simpleng paglilinis ang pagtugon sa ganitong suliranin; kailangang tiyakin ang maayos na rehabilitasyon ng mga lugar na naapektuhan at pakinggan ang mga pamayanang direktang naaapektuhan.
+          </p>
+
+          <p class="reveal">
+            Bilang mga mamamayan, mayroon din tayong bahaging dapat gampanan. Ang wastong pagtatapon at paghihiwalay ng basura, pagbabawas ng mga bagay na itinatapon, at pakikilahok sa mga programang pangkalikasan ay ilan lamang sa mga konkretong hakbang na maaari nating isagawa. Ngunit hindi dapat dito nagtatapos ang ating pagkilos—dapat din nating panagutin ang mga nagpapabaya sa kanilang tungkulin at manindigan para sa mga pamayanang ang tahanan at kabuhayan ay nanganganib dahil sa pagkasira ng kapaligiran.
+          </p>
+
+          <blockquote class="pull-quote reveal">
+            “Sapagkat ang tunay na pag-unlad ay hindi nasusukat sa kaginhawahang natatamo natin ngayon, kundi sa mundong maiiwan natin sa susunod na salinlahi. Kung basura natin ang itinatapon, bakit kalikasan at buhay ng iba ang kailangang magsakripisyo?”
+          </blockquote>
+
+          <p class="reveal">
+            Sa huli, ang kalikasan ay hindi isang bagay na maaari nating abusuhin at palitan kapag naubos na ang pakinabang nito. Ang kagubatan ay hindi lamang koleksiyon ng mga puno, ang lupa ay hindi lamang espasyong maaaring tambakan, at ang mga hayop at halaman ay hindi lamang mga nilalang na maaari nating balewalain. Bahagi silang lahat ng isang sistemang nagpapanatili sa buhay—kabilang na ang atin.
+          </p>
+        </div>
+
+        <section id="sanggunian" class="references-section reveal" aria-labelledby="ref-heading">
+          <span class="kicker">MGA PINAGKUHANAN</span>
+          <h3 id="ref-heading">Mga Sanggunian</h3>
+          <ol class="ref-list">
+            <li>
+              GMA News Online. (Hulyo 14, 2026). <em>In Zambales, a community of Aetas decries a dumpsite built in the middle of a forest</em>.
+              <a href="https://www.gmanetwork.com/news/lifestyle/content/994704/in-zambales-a-community-of-aetas-decries-a-dumpsite-built-in-the-middle-of-a-forest/story/" target="_blank" rel="noopener noreferrer">https://www.gmanetwork.com/news/lifestyle/content/994704/in-zambales-a-community-of-aetas-decries-a-dumpsite-built-in-the-middle-of-a-forest/story/</a>
+            </li>
+            <li>
+              I-Witness — GMA Public Affairs. <em>“Ibinasurang Paraiso” (Dokumentaryo tungkol sa kalagayan ng mga katutubong Aeta sa Sitio Tibag)</em>.
+              <a href="https://youtu.be/mFslA0GxNEQ?si=fbV9n_2Lu1XinMmp" target="_blank" rel="noopener noreferrer">https://youtu.be/mFslA0GxNEQ?si=fbV9n_2Lu1XinMmp</a>
+            </li>
+            <li>
+              Republika ng Pilipinas. (2001). <em>Republic Act No. 9003: Ecological Solid Waste Management Act of 2000</em>. Official Gazette.
+              <a href="https://www.officialgazette.gov.ph/2001/01/26/republic-act-no-9003-s-2001/" target="_blank" rel="noopener noreferrer">https://www.officialgazette.gov.ph/2001/01/26/republic-act-no-9003-s-2001/</a>
+            </li>
+            <li>
+              United Nations. <em>Sustainable Development Goal 15: Protect, restore and promote sustainable use of terrestrial ecosystems</em>.
+              <a href="https://sdgs.un.org/goals/goal15" target="_blank" rel="noopener noreferrer">https://sdgs.un.org/goals/goal15</a>
+            </li>
+          </ol>
+        </section>
+
+        <aside id="panawagan" class="pledge-card reveal">
+          <div class="pledge-inner">
+            <div class="pledge-header">
+              <span class="pledge-tag">PANAWAGAN SA PAGKILOS &bull; SDG 15</span>
+              <h3>Makiisa sa Pangangalaga ng Ating Kalupaan</h3>
+              <p>
+                Ang pagbabago ay nagsisimula sa desisyong huwag magsawalang-kibo. Piliin ang mga hakbang na kaya mong simulan ngayon at ibahagi ang adbokasiyang ito sa iba.
+              </p>
+            </div>
+
+            <div class="pledge-checklist">
+              <label class="pledge-item">
+                <input type="checkbox" class="pledge-check">
+                <span>Paghihiwalayin ko nang tama ang nabubulok at di-nabubulok kong basura.</span>
+              </label>
+              <label class="pledge-item">
+                <input type="checkbox" class="pledge-check">
+                <span>Babawasan ko ang paggamit ng single-use plastic sa araw-araw.</span>
+              </label>
+              <label class="pledge-item">
+                <input type="checkbox" class="pledge-check">
+                <span>Tutulong akong ipalaganap ang kamalayan para sa pangangalaga ng kagubatan at lupang ninuno.</span>
+              </label>
+            </div>
+
+            <p id="pledge-status" class="pledge-status" aria-live="polite"></p>
+
+            <div class="pledge-actions">
+              <button type="button" id="copy-link-btn" class="primary-btn">Ibahagi ang Link ng Artikulo</button>
+              <a href="#simula" class="secondary-btn">Bumalik sa Itaas &uarr;</a>
+            </div>
+            <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+          </div>
+        </aside>
+      </article>
+
+      <!-- KANANG RAIL (Desktop) / Right Drawer 2 (Mobile) -->
+      <aside class="side-rail side-rail-right" id="rail-right" aria-label="Nilalaman ng sanaysay">
+        <details class="side-drawer" open>
+          <summary class="side-toggle">
+            <span class="side-title-group">
+              <span class="side-dot" aria-hidden="true"></span>
+              <span>Nilalaman</span>
+            </span>
+            <svg class="side-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+            <span class="rail-mobile-close" role="button" tabindex="0" aria-label="Isara ang nilalaman">&times;</span>
+          </summary>
+
+          <div class="side-body">
+            <nav class="toc-list" aria-label="Mga bahagi ng sanaysay">
+              <a href="#panimula" data-toc="panimula">Panimula</a>
+              <a href="#lupang-ninuno" data-toc="lupang-ninuno">Lupang Ninuno, Hindi Tambakan</a>
+              <a href="#pagkilos" data-toc="pagkilos">Sama-samang Pagkilos at Pananagutan</a>
+              <a href="#sanggunian" data-toc="sanggunian">Mga Sanggunian</a>
+              <a href="#panawagan" data-toc="panawagan">Panawagan sa Pagkilos</a>
+            </nav>
+
+            <div class="side-share">
+              <button type="button" id="side-share-btn" class="side-share-btn">
+                Ibahagi ang Sanaysay
+              </button>
+              <p id="side-share-feedback" class="side-share-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </details>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>LuntiLaya &mdash; Adbokasiya para sa SDG 15: Life on Land</span>
+      <span>2026</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal para sa Tap-to-Zoom ng mga Larawan -->
+  <div class="lightbox" id="photo-lightbox" role="dialog" aria-modal="true" aria-label="Pinalaking larawan" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Isara ang larawan">&times;</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
